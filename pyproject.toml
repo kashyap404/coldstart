@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coldstart"
+version = "1.0.0"
+description = "Find FPGA designs that depend on uninitialized power-up state"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Kashyap" }]
+keywords = ["fpga", "formal", "bmc", "circt", "reset", "verification"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = []
+
+[project.scripts]
+coldstart = "coldstart.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/kashyap/coldstart"
+
+[tool.setuptools]
+packages = ["coldstart"]

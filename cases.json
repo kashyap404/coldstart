@@ -1,5 +1,9 @@
 {
+  "schema": "coldstart.cases.v2",
   "bound": 12,
+  "timeout": 120,
+  "include": ["rtl"],
+  "noinit": { "mode": "define", "define": "NO_INIT" },
   "cases": [
     {
       "name": "pipe5",
@@ -9,7 +13,7 @@
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "pipe5_fixed",
-        "file": "rtl/fixed/pipe5.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/pipe5.sv"],
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
       "note": "Five valid stages, no reset. Arbitrary valid bits inject a token."
@@ -19,13 +23,15 @@
       "file": "rtl/cases/decade_counter.sv",
       "class": "unrecoverable",
       "property": "cnt <= 9",
+      "noinit": { "mode": "strip", "modules": ["decade_counter"] },
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "decade_counter_fixed",
-        "file": "rtl/fixed/decade_counter.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/decade_counter.sv"],
+        "noinit": { "mode": "strip", "modules": ["decade_counter_fixed"] },
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
-      "note": "An out-of-range power-up value never heals."
+      "note": "An out-of-range power-up value never heals. Uses IR preset stripping, not the INIT macro."
     },
     {
       "name": "ring_fsm",
@@ -35,7 +41,7 @@
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "ring_fsm_fixed",
-        "file": "rtl/fixed/ring_fsm.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/ring_fsm.sv"],
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
       "note": "A ring rotation cannot repair an invalid start state."
@@ -48,7 +54,7 @@
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "fifo_count_fixed",
-        "file": "rtl/fixed/fifo_count.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/fifo_count.sv"],
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
       "note": "Pointers and occupancy start unrelated."
@@ -61,7 +67,7 @@
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "gray_counter_fixed",
-        "file": "rtl/fixed/gray_counter.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/gray_counter.sv"],
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
       "note": "The registered Gray copy can start unrelated to bin."
@@ -74,7 +80,7 @@
       "expect": { "init": "PASS", "noinit": "FAIL" },
       "fixed": {
         "name": "grant_arbiter_fixed",
-        "file": "rtl/fixed/grant_arbiter.sv",
+        "files": ["rtl/por_reset.sv", "rtl/fixed/grant_arbiter.sv"],
         "expect": { "init": "PASS", "noinit": "PASS" }
       },
       "note": "One pre-edge cycle of collision; a sticky monitor makes it visible."

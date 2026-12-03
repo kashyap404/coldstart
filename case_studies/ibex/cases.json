@@ -1,0 +1,28 @@
+{
+  "schema": "coldstart.cases.v2",
+  "bound": 3,
+  "timeout": 300,
+  "include": [
+    "../../.tools/ibex/rtl",
+    "../../.tools/ibex/vendor/lowrisc_ip/ip/prim/rtl",
+    "../../.tools/ibex/vendor/lowrisc_ip/dv/sv/dv_utils"
+  ],
+  "defines": ["SYNTHESIS"],
+  "rewrite": ["async-resets-as-sync"],
+  "cases": [
+    {
+      "name": "ibex_fetch_fifo",
+      "top": "ibex_fetch_fifo",
+      "files": [
+        "../../.tools/ibex/rtl/ibex_pkg.sv",
+        "../../.tools/ibex/rtl/ibex_fetch_fifo.sv",
+        "rtl/fifo_prefix_check.sv"
+      ],
+      "class": "third-party IP",
+      "property": "valid_q is always a contiguous prefix from bit 0",
+      "noinit": { "mode": "strip", "modules": ["ibex_fetch_fifo"] },
+      "expect": { "init": "PASS", "noinit": "FAIL" },
+      "note": "Ibex v2.1.0 fetch FIFO. -DSYNTHESIS removes simulation-only hierarchical references. The checker is bound in because the FIFO's own assertions describe its environment."
+    }
+  ]
+}
